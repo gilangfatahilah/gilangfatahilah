@@ -1,0 +1,33 @@
+name: Contribution sky
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 01:17 WIB
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/sky.mjs, .github/workflows/sky.yml]
+
+permissions:
+  contents: write
+
+concurrency: contribution-sky
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/sky.mjs "$GITHUB_REPOSITORY_OWNER" dist
+      - name: Publish to the sky branch
+        run: |
+          cd dist
+          git init -q -b sky
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Update contribution sky"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" sky

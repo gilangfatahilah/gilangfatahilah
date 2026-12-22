@@ -13,3 +13,10 @@ Full-stack engineer in Indonesia. I build accounting software by day and photogr
 - [Nabungo](https://nabungo.up.railway.app): personal finance tracker
 
 [Portfolio](https://www.gilangfatahilah.com) · [Blog](https://www.gilangfatahilah.com/blog) · [LinkedIn](https://www.linkedin.com/in/gilang-fatahilah)
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gilangfatahilah/gilangfatahilah/sky/sky-dark.svg">
+  <img src="https://raw.githubusercontent.com/gilangfatahilah/gilangfatahilah/sky/sky-light.svg" width="100%" alt="My GitHub contributions over the last year, drawn as a night sky">
+</picture>
+</p>
